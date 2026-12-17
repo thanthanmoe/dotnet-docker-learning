@@ -76,7 +76,7 @@ Gemini chat ထဲတွင် ဆွေးနွေးခဲ့သော ၆ �
 - **Lab Guide:** [labs/04-cicd-github-actions/README.md](labs/04-cicd-github-actions/README.md)
 - [x] `TaskApi.Tests` (`dotnet new xunit -f net10.0`) Unit Test project ထည့်သွင်းခြင်း
 - [x] `.github/workflows/ci.yml` ဖြင့် `dotnet restore`, `build`, `test` pipeline တည်ဆောက်ခြင်း
-- [ ] Docker Buildx caching + Vulnerability scan + `ghcr.io` (GitHub Container Registry) သို့ versioned tag ဖြင့် push ခြင်း
+- [x] Docker Buildx caching + Vulnerability scan + `ghcr.io` (GitHub Container Registry) သို့ versioned tag ဖြင့် push ခြင်း
 - [ ] GitHub Environments (`staging` auto-deploy vs `production` manual approval) နှင့် Secrets စီမံခြင်း
 
 ### Phase 5 (Weeks 7–8): Practical Cloud Deployment, HTTPS & Observability
