@@ -75,7 +75,7 @@ Gemini chat ထဲတွင် ဆွေးနွေးခဲ့သော ၆ �
 - **Goal:** GitHub ပေါ် Code push / PR တင်လိုက်တိုင်း Automated Build, xUnit Test, Security Scan နှင့် Image Push အလိုအလျောက် လုပ်ဆောင်နိုင်ရန်။
 - **Lab Guide:** [labs/04-cicd-github-actions/README.md](labs/04-cicd-github-actions/README.md)
 - [x] `TaskApi.Tests` (`dotnet new xunit -f net10.0`) Unit Test project ထည့်သွင်းခြင်း
-- [ ] `.github/workflows/ci.yml` ဖြင့် `dotnet restore`, `build`, `test` pipeline တည်ဆောက်ခြင်း
+- [x] `.github/workflows/ci.yml` ဖြင့် `dotnet restore`, `build`, `test` pipeline တည်ဆောက်ခြင်း
 - [ ] Docker Buildx caching + Vulnerability scan + `ghcr.io` (GitHub Container Registry) သို့ versioned tag ဖြင့် push ခြင်း
 - [ ] GitHub Environments (`staging` auto-deploy vs `production` manual approval) နှင့် Secrets စီမံခြင်း
 

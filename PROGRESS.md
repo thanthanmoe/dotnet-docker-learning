@@ -10,11 +10,11 @@
 | --- | --- |
 | **Current Phase** | Phase 4 (Weeks 5–6) — CI/CD Pipelines with GitHub Actions |
 | **Current Lab** | [Lab 04](labs/04-cicd-github-actions/README.md) |
-| **Last Completed Step** | `L04-S01` — Create `TaskApi.Tests` (`xunit`, `net10.0`) & run `dotnet test` |
-| **Current / Next Step** | `L04-S02` — Author `.github/workflows/ci.yml` (`dotnet test` + Buildx Cache + `ghcr.io` push) |
-| **Overall Progress** | `18 / 28 Steps (64.3%)` |
+| **Last Completed Step** | `L04-S02` — Author `.github/workflows/ci.yml` (`dotnet test` + Buildx Cache + `ghcr.io` push) |
+| **Current / Next Step** | `L04-S03` — Integrate `Trivy` Container Security Scan in CI |
+| **Overall Progress** | `19 / 28 Steps (67.9%)` |
 | **Last Updated** | `2026-12-17` |
-| **Active Notes / Blockers** | `labs/02-dotnet-dockerfile/TaskApi.Tests` (`xunit`, `net10.0`) ဖန်တီးပြီး `TaskItemTests` (`Passed: 2, Failed: 0`, intentional failure exit code behavior) စစ်ဆေးအတည်ပြုပြီးစီး။ `L04-S02` (`.github/workflows/ci.yml` + GitHub Actions `ghcr.io` push) အတွက် အသင့်။ |
+| **Active Notes / Blockers** | `https://github.com/thanthanmoe/dotnet-docker-learning` သို့ `.github/workflows/ci.yml` push တင်ပြီး `test` + `docker-build-and-push` (Buildx `type=gha` cache) green ဖြစ်ကာ `ghcr.io/thanthanmoe/dotnet-docker-learning/taskapi` (`latest`, `sha-7a3e5ca`) publish ဖြစ်ကြောင်း အတည်ပြုပြီးစီး။ `L04-S03` (`Trivy` scan) အတွက် အသင့်။ |
 
 ---
 
@@ -55,7 +55,7 @@ Conversation အသစ်ဖွင့်တိုင်း `AGENTS.md` Rule အ�
 
 ### Phase 4 / Lab 04: CI/CD Pipelines with GitHub Actions ([README](labs/04-cicd-github-actions/README.md)) — 4 Steps
 - [x] **`L04-S01`** — Create `TaskApi.Tests` (`xunit`, `net10.0`) & run `dotnet test` — *Verify:* Passing unit tests နှင့် intentional failure test behavior စမ်းသပ်ပြီးခြင်း။ (Completed: 2026-12-17)
-- [ ] **`L04-S02`** — Author `.github/workflows/ci.yml` (`dotnet test` + Buildx Cache + `ghcr.io` push) — *Verify:* GitHub Actions workflow green ဖြစ်ပြီး `main` branch တွင် image publish ဖြစ်ခြင်း။
+- [x] **`L04-S02`** — Author `.github/workflows/ci.yml` (`dotnet test` + Buildx Cache + `ghcr.io` push) — *Verify:* GitHub Actions workflow green ဖြစ်ပြီး `main` branch တွင် image publish ဖြစ်ခြင်း။ (Completed: 2026-12-17)
 - [ ] **`L04-S03`** — Integrate `Trivy` Container Security Scan in CI — *Verify:* Image push မတိုင်မီ `HIGH,CRITICAL` CVEs scan စစ်ဆေးခြင်း။
 - [ ] **`L04-S04`** — Configure GitHub Environments (`staging` auto vs `production` approval gate) & Secrets — *Verify:* Production job သည် manual reviewer approval စောင့်ဆိုင်းကြောင်း အတည်ပြုပြီးခြင်း။
 
@@ -90,9 +90,10 @@ Conversation အသစ်ဖွင့်တိုင်း `AGENTS.md` Rule အ�
   - `L02-S05`: `Dockerfile` ကို `aspnet:10.0-noble-chiseled` သို့ပြောင်း၍ `taskapi:chiseled` build ကာ size (`342MB` / `97.7MB` → `182MB` / `56.7MB`), shell-less security (`exec sh` blocked), `/health` (`HTTP 200`), နှင့် `docker scout quickview` (`13 packages`, `0C 0H 9M 0L`, `Default non-root user ✓`) CVE scan နှိုင်းယှဉ်အတည်ပြုပြီးစီး။
   - `L02-S06`: `dotnet publish TaskApi/TaskApi.csproj -c Release /t:PublishContainer -p:ContainerRepository=taskapi-sdk` ဖြင့် `taskapi-sdk:latest` (`342MB` / `97.7MB`) ထုတ်ပြီး `taskapi-sdk` (`http://localhost:8083/health` → `HTTP 200 Healthy`) အတည်ပြုကာ **Phase 2 / Lab 02 (Weeks 2–3)** 100% ပြီးမြောက်။
   - `L03-S01`: Lab 03 ကို `MSSQL` stack ဖြင့် ရွေးချယ်ပြီး `labs/03-docker-compose-fullstack/.env.example` နှင့် `.env` (`ACCEPT_EULA`, `MSSQL_SA_PASSWORD`, `MSSQL_DB`, `ASPNETCORE_ENVIRONMENT`) ဖန်တီးကာ root `.gitignore` rule (`.env` ignored, `!.env.example` allowed) အတည်ပြုပြီးစီး။
-- **`2026-12-17` (`L03-S02`–`L03-S05` Lab 03 Completed, `L04-S01` Completed — 64.3% Overall):**
+- **`2026-12-17` (`L03-S02`–`L03-S05` Lab 03 Completed, `L04-S01`–`L04-S02` Completed — 67.9% Overall):**
   - `L03-S02`: `labs/03-docker-compose-fullstack/compose.yaml` တွင် `mssql` (`mcr.microsoft.com/mssql/server:2022-latest`, `sqldata` named volume, `sqlcmd` healthcheck), `redis` (`redis:7-alpine`, `redis-cli ping` healthcheck), နှင့် `api` (`depends_on: condition: service_healthy`, `app-net` custom bridge network) တို့ကို run ကာ `mssql` & `redis` `(healthy)` ဖြစ်ပြီးမှ `api` တက်လာကြောင်း (`http://localhost:8080/health` → `Healthy`, `/config-check` → `Server=mssql,1433;Database=TaskDb;...`) အတည်ပြုပြီးစီး။
   - `L03-S03`: `labs/03-docker-compose-fullstack/nginx.conf` နှင့် `compose.yaml` တွင် `nginx` (`nginx:1.27-alpine`, port `80:80`, `:ro` bind mount) ထည့်ကာ `api` direct port `8080` expose ဖြုတ်ပြီး `http://localhost/health` မှ `HTTP/1.1 200 OK` (`Server: nginx/1.27.5`, `Healthy`) ရရှိကြောင်း အတည်ပြုပြီးစီး။
   - `L03-S04`: `TaskApi` တွင် EF Core `10.0.3` (`SqlServer` + `Design`), `Data/AppDbContext.cs`, `GET`/`POST /tasks`, နှင့် `Dockerfile` (`aspnet:10.0-noble-chiseled-extra` for SQL Server ICU) ထည့်ကာ `InitialCreate` migration ကို containerized `MSSQL 2022` ပေါ် apply လုပ်ပြီး `Nginx` (`http://localhost/tasks`) မှတဆင့် end-to-end record (`id=1`) သိမ်း/ဖတ်နိုင်ကြောင်း အတည်ပြုပြီးစီး။
   - `L03-S05`: `docker compose down` → `up -d` တွင် `sqldata` named volume နှင့် `TaskDb` (`id=1`) data မပျောက်ဘဲ ကျန်နေကြောင်းနှင့် `docker compose down -v` မှသာ `sqldata` volume ရှင်းသွားကြောင်း အတည်ပြုကာ **Phase 3 / Lab 03 (Week 4)** 100% ပြီးမြောက်။
-  - `L04-S01`: `labs/02-dotnet-dockerfile/TaskApi.Tests` (`xunit`, `net10.0`) ဖန်တီးပြီး `TaskApi` ကို reference ချိတ်ကာ `TaskItemTests` (`Passed: 2, Failed: 0, 20 ms`) နှင့် intentional failure test exit code behavior စစ်ဆေးအတည်ပြုပြီးစီး။ **Next:** `L04-S02`။
+  - `L04-S01`: `labs/02-dotnet-dockerfile/TaskApi.Tests` (`xunit`, `net10.0`) ဖန်တီးပြီး `TaskApi` ကို reference ချိတ်ကာ `TaskItemTests` (`Passed: 2, Failed: 0, 20 ms`) နှင့် intentional failure test exit code behavior စစ်ဆေးအတည်ပြုပြီးစီး။
+  - `L04-S02`: `.github/workflows/ci.yml` ရေးသားပြီး `https://github.com/thanthanmoe/dotnet-docker-learning` (`main`) သို့ push တင်ကာ GitHub Actions (`test` + `docker-build-and-push`) green ဖြစ်ပြီး `ghcr.io/thanthanmoe/dotnet-docker-learning/taskapi` (`latest`, `sha-7a3e5ca`) publish ဖြစ်ကြောင်း အတည်ပြုပြီးစီး။ **Next:** `L04-S03`။

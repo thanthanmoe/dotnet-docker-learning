@@ -134,6 +134,6 @@ GitHub Repository → **Settings → Environments** တွင်—
 
 ## Weeks 5–6 Completion Checklist
 - [ ] Unit test fail ဖြစ်အောင် တမင်လုပ်ပြီး PR တွင် `docker-build-and-push` job မ run ဘဲ ရပ်သွားပုံကို စမ်းပြီးပြီ
-- [ ] `main` branch သို့ merge ပြီး GitHub Actions မှ `ghcr.io` သို့ image push အောင်မြင်ပြီ
+- [x] `main` branch သို့ merge ပြီး GitHub Actions မှ `ghcr.io` သို့ image push အောင်မြင်ပြီ
 - [ ] Pull Request (`push: false`) နှင့် `main` merge (`push: true`) ခွဲခြားအလုပ်လုပ်ပုံ နားလည်ပြီ
 - [ ] GitHub Environments တွင် `production` manual approval gate စမ်းသပ်ပြီးပြီ
