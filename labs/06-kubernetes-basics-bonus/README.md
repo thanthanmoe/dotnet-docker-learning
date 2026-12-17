@@ -135,7 +135,7 @@ Gemini chat ထဲတွင် ဆွေးနွေးခဲ့သည့် Git
 ---
 
 ## Weeks 9–10 Bonus Checklist
-- [ ] Local Kubernetes cluster တွင် `taskapi` ကို 3 replicas ဖြင့် deploy လုပ်နိုင်ပြီ
-- [ ] Pod တစ်ခု ဖျက်ကြည့်ပြီး Kubernetes Self-healing ကို မျက်မြင်စစ်ဆေးပြီးပြီ
-- [ ] `kubectl rollout status` နှင့် `rollout undo` စမ်းသပ်ပြီးပြီ
-- [ ] CI (`GitHub Actions`) → Manifest Repo → `Argo CD` (GitOps Pull) ဆက်စပ်ပုံကို ရှင်းလင်းစွာ နားလည်ပြီ
+- [x] Local Kubernetes cluster တွင် `taskapi` ကို 3 replicas ဖြင့် deploy လုပ်နိုင်ပြီ
+- [x] Pod တစ်ခု ဖျက်ကြည့်ပြီး Kubernetes Self-healing ကို မျက်မြင်စစ်ဆေးပြီးပြီ
+- [x] `kubectl rollout status` နှင့် `rollout undo` စမ်းသပ်ပြီးပြီ
+- [x] CI (`GitHub Actions`) → Manifest Repo → `Argo CD` (GitOps Pull) ဆက်စပ်ပုံကို ရှင်းလင်းစွာ နားလည်ပြီ

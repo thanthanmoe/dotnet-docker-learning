@@ -8,13 +8,13 @@
 
 | Field | Current Value |
 | --- | --- |
-| **Current Phase** | Phase 4 (Weeks 5–6) — CI/CD Pipelines with GitHub Actions |
-| **Current Lab** | [Lab 04](labs/04-cicd-github-actions/README.md) |
-| **Last Completed Step** | `L04-S03` — Integrate `Trivy` Container Security Scan in CI |
-| **Current / Next Step** | `L04-S04` — Configure GitHub Environments (`staging` auto vs `production` approval gate) & Secrets |
-| **Overall Progress** | `20 / 28 Steps (71.4%)` |
+| **Current Phase** | Completed — All 6 Phases (Core 8 Weeks + Bonus 2 Weeks) |
+| **Current Lab** | All Labs Complete ([README.md](README.md)) |
+| **Last Completed Step** | `L06-S04` — Master `Helm` & `Argo CD` (GitOps Pull Workflow) Team Architecture |
+| **Current / Next Step** | **COMPLETED (`28 / 28 Steps`)** |
+| **Overall Progress** | `28 / 28 Steps (100.0%)` |
 | **Last Updated** | `2026-12-17` |
-| **Active Notes / Blockers** | `.github/workflows/ci.yml` တွင် `Build (load: true)` → `aquasecurity/trivy-action` (`CRITICAL,HIGH`, `exit-code: 1`, `ignore-unfixed: true`) → `Push to ghcr.io` pipeline အောင်မြင်စွာ green ဖြစ်ကြောင်း အတည်ပြုပြီးစီး။ `L04-S04` (Lab 04 နောက်ဆုံး step: GitHub Environments `staging` vs `production` approval gate) အတွက် အသင့်။ |
+| **Active Notes / Blockers** | **100% Roadmap Completion!** Root portfolio [README.md](README.md) ပြုစုပြီး Lab 01–06 အားလုံး GitHub (`https://github.com/thanthanmoe/dotnet-docker-learning`) သို့ sync တင်ပြီးစီး။ |
 
 ---
 
@@ -57,18 +57,18 @@ Conversation အသစ်ဖွင့်တိုင်း `AGENTS.md` Rule အ�
 - [x] **`L04-S01`** — Create `TaskApi.Tests` (`xunit`, `net10.0`) & run `dotnet test` — *Verify:* Passing unit tests နှင့် intentional failure test behavior စမ်းသပ်ပြီးခြင်း။ (Completed: 2026-12-17)
 - [x] **`L04-S02`** — Author `.github/workflows/ci.yml` (`dotnet test` + Buildx Cache + `ghcr.io` push) — *Verify:* GitHub Actions workflow green ဖြစ်ပြီး `main` branch တွင် image publish ဖြစ်ခြင်း။ (Completed: 2026-12-17)
 - [x] **`L04-S03`** — Integrate `Trivy` Container Security Scan in CI — *Verify:* Image push မတိုင်မီ `HIGH,CRITICAL` CVEs scan စစ်ဆေးခြင်း။ (Completed: 2026-12-17)
-- [ ] **`L04-S04`** — Configure GitHub Environments (`staging` auto vs `production` approval gate) & Secrets — *Verify:* Production job သည် manual reviewer approval စောင့်ဆိုင်းကြောင်း အတည်ပြုပြီးခြင်း။
+- [x] **`L04-S04`** — Configure GitHub Environments (`staging` auto vs `production` approval gate) & Secrets — *Verify:* Production job သည် manual reviewer approval စောင့်ဆိုင်းကြောင်း အတည်ပြုပြီးခြင်း။ (Completed: 2026-12-17)
 
 ### Phase 5 / Lab 05: Practical Deployment, HTTPS & Observability ([README](labs/05-deployment-and-monitoring/README.md)) — 3 Steps
-- [ ] **`L05-S01`** — Production Deployment Config (`compose.prod.yaml` + `Caddyfile` HTTPS or Managed Container PaaS) — *Verify:* Production reverse-proxy/HTTPS deployment config စစ်ဆေးအတည်ပြုပြီးခြင်း။
-- [ ] **`L05-S02`** — 12-Factor Structured Console JSON Logging (`AddJsonConsole`) — *Verify:* `docker logs` မှ structured JSON log entries ထွက်ရှိခြင်း။
-- [ ] **`L05-S03`** — Container Metrics with `Prometheus` (`/metrics`) + `Grafana` Dashboard — *Verify:* Grafana (`localhost:3000`) တွင် `.NET` request latency နှင့် memory graph များ မြင်ရခြင်း။
+- [x] **`L05-S01`** — Production Deployment Config (`compose.prod.yaml` + `Caddyfile` HTTPS or Managed Container PaaS) — *Verify:* Production reverse-proxy/HTTPS deployment config စစ်ဆေးအတည်ပြုပြီးခြင်း။ (Completed: 2026-12-17)
+- [x] **`L05-S02`** — 12-Factor Structured Console JSON Logging (`AddJsonConsole`) — *Verify:* `docker logs` မှ structured JSON log entries ထွက်ရှိခြင်း။ (Completed: 2026-12-17)
+- [x] **`L05-S03`** — Container Metrics with `Prometheus` (`/metrics`) + `Grafana` Dashboard — *Verify:* Grafana (`localhost:3000`) တွင် `.NET` request latency နှင့် memory graph များ မြင်ရခြင်း။ (Completed: 2026-12-17)
 
 ### Phase 6 — Bonus / Lab 06: Kubernetes & GitOps Essentials ([README](labs/06-kubernetes-basics-bonus/README.md)) — 4 Steps
-- [ ] **`L06-S01`** — Enable Local Kubernetes & verify `kubectl cluster-info` / `get nodes` — *Verify:* Single-node K8s cluster `Ready` ဖြစ်ခြင်း။
-- [ ] **`L06-S02`** — Apply `ConfigMap`, `Deployment` (3 Replicas + `/health` Probes), and `Service` — *Verify:* `taskapi` Pod ၃ ခု `Running` (`1/1` Ready) ဖြစ်ပြီး Service တုံ့ပြန်ခြင်း။
-- [ ] **`L06-S03`** — Test Kubernetes Self-Healing (`delete pod`) & Rolling Update / Rollback — *Verify:* ဖျက်လိုက်သော Pod အစား Pod အသစ် အလိုအလျောက် ပြန်ပေါ်ပြီး `rollout status`/`undo` zero-downtime အောင်မြင်ခြင်း။
-- [ ] **`L06-S04`** — Master `Helm` & `Argo CD` (GitOps Pull Workflow) Team Architecture — *Verify:* End-to-end `.NET` GitOps flow ကို နားလည်ပြီး portfolio docs ပြုစုပြီးခြင်း။
+- [x] **`L06-S01`** — Enable Local Kubernetes & verify `kubectl cluster-info` / `get nodes` — *Verify:* Single-node K8s cluster `Ready` ဖြစ်ခြင်း။ (Completed: 2026-12-17)
+- [x] **`L06-S02`** — Apply `ConfigMap`, `Deployment` (3 Replicas + `/health` Probes), and `Service` — *Verify:* `taskapi` Pod ၃ ခု `Running` (`1/1` Ready) ဖြစ်ပြီး Service တုံ့ပြန်ခြင်း။ (Completed: 2026-12-17)
+- [x] **`L06-S03`** — Test Kubernetes Self-Healing (`delete pod`) & Rolling Update / Rollback — *Verify:* ဖျက်လိုက်သော Pod အစား Pod အသစ် အလိုအလျောက် ပြန်ပေါ်ပြီး `rollout status`/`undo` zero-downtime အောင်မြင်ခြင်း။ (Completed: 2026-12-17)
+- [x] **`L06-S04`** — Master `Helm` & `Argo CD` (GitOps Pull Workflow) Team Architecture — *Verify:* End-to-end `.NET` GitOps flow ကို နားလည်ပြီး portfolio docs ပြုစုပြီးခြင်း။ (Completed: 2026-12-17)
 
 ---
 
@@ -90,11 +90,19 @@ Conversation အသစ်ဖွင့်တိုင်း `AGENTS.md` Rule အ�
   - `L02-S05`: `Dockerfile` ကို `aspnet:10.0-noble-chiseled` သို့ပြောင်း၍ `taskapi:chiseled` build ကာ size (`342MB` / `97.7MB` → `182MB` / `56.7MB`), shell-less security (`exec sh` blocked), `/health` (`HTTP 200`), နှင့် `docker scout quickview` (`13 packages`, `0C 0H 9M 0L`, `Default non-root user ✓`) CVE scan နှိုင်းယှဉ်အတည်ပြုပြီးစီး။
   - `L02-S06`: `dotnet publish TaskApi/TaskApi.csproj -c Release /t:PublishContainer -p:ContainerRepository=taskapi-sdk` ဖြင့် `taskapi-sdk:latest` (`342MB` / `97.7MB`) ထုတ်ပြီး `taskapi-sdk` (`http://localhost:8083/health` → `HTTP 200 Healthy`) အတည်ပြုကာ **Phase 2 / Lab 02 (Weeks 2–3)** 100% ပြီးမြောက်။
   - `L03-S01`: Lab 03 ကို `MSSQL` stack ဖြင့် ရွေးချယ်ပြီး `labs/03-docker-compose-fullstack/.env.example` နှင့် `.env` (`ACCEPT_EULA`, `MSSQL_SA_PASSWORD`, `MSSQL_DB`, `ASPNETCORE_ENVIRONMENT`) ဖန်တီးကာ root `.gitignore` rule (`.env` ignored, `!.env.example` allowed) အတည်ပြုပြီးစီး။
-- **`2026-12-17` (`L03-S02`–`L03-S05` Lab 03 Completed, `L04-S01`–`L04-S03` Completed — 71.4% Overall):**
+- **`2026-12-17` (`L03-S02`–`L06-S04` — ALL 6 PHASES / 28 STEPS 100.0% COMPLETED!):**
   - `L03-S02`: `labs/03-docker-compose-fullstack/compose.yaml` တွင် `mssql` (`mcr.microsoft.com/mssql/server:2022-latest`, `sqldata` named volume, `sqlcmd` healthcheck), `redis` (`redis:7-alpine`, `redis-cli ping` healthcheck), နှင့် `api` (`depends_on: condition: service_healthy`, `app-net` custom bridge network) တို့ကို run ကာ `mssql` & `redis` `(healthy)` ဖြစ်ပြီးမှ `api` တက်လာကြောင်း (`http://localhost:8080/health` → `Healthy`, `/config-check` → `Server=mssql,1433;Database=TaskDb;...`) အတည်ပြုပြီးစီး။
   - `L03-S03`: `labs/03-docker-compose-fullstack/nginx.conf` နှင့် `compose.yaml` တွင် `nginx` (`nginx:1.27-alpine`, port `80:80`, `:ro` bind mount) ထည့်ကာ `api` direct port `8080` expose ဖြုတ်ပြီး `http://localhost/health` မှ `HTTP/1.1 200 OK` (`Server: nginx/1.27.5`, `Healthy`) ရရှိကြောင်း အတည်ပြုပြီးစီး။
   - `L03-S04`: `TaskApi` တွင် EF Core `10.0.3` (`SqlServer` + `Design`), `Data/AppDbContext.cs`, `GET`/`POST /tasks`, နှင့် `Dockerfile` (`aspnet:10.0-noble-chiseled-extra` for SQL Server ICU) ထည့်ကာ `InitialCreate` migration ကို containerized `MSSQL 2022` ပေါ် apply လုပ်ပြီး `Nginx` (`http://localhost/tasks`) မှတဆင့် end-to-end record (`id=1`) သိမ်း/ဖတ်နိုင်ကြောင်း အတည်ပြုပြီးစီး။
   - `L03-S05`: `docker compose down` → `up -d` တွင် `sqldata` named volume နှင့် `TaskDb` (`id=1`) data မပျောက်ဘဲ ကျန်နေကြောင်းနှင့် `docker compose down -v` မှသာ `sqldata` volume ရှင်းသွားကြောင်း အတည်ပြုကာ **Phase 3 / Lab 03 (Week 4)** 100% ပြီးမြောက်။
   - `L04-S01`: `labs/02-dotnet-dockerfile/TaskApi.Tests` (`xunit`, `net10.0`) ဖန်တီးပြီး `TaskApi` ကို reference ချိတ်ကာ `TaskItemTests` (`Passed: 2, Failed: 0, 20 ms`) နှင့် intentional failure test exit code behavior စစ်ဆေးအတည်ပြုပြီးစီး။
   - `L04-S02`: `.github/workflows/ci.yml` ရေးသားပြီး `https://github.com/thanthanmoe/dotnet-docker-learning` (`main`) သို့ push တင်ကာ GitHub Actions (`test` + `docker-build-and-push`) green ဖြစ်ပြီး `ghcr.io/thanthanmoe/dotnet-docker-learning/taskapi` (`latest`, `sha-7a3e5ca`) publish ဖြစ်ကြောင်း အတည်ပြုပြီးစီး။
-  - `L04-S03`: `.github/workflows/ci.yml` တွင် `Build (load: true)` → `aquasecurity/trivy-action` (`CRITICAL,HIGH`, `exit-code: 1`, `ignore-unfixed: true`) → `Push to ghcr.io` DevSecOps gate ထည့်ပြီး commit (`e672ddf`) push ကာ Actions workflow green ဖြစ်ကြောင်း အတည်ပြုပြီးစီး။ **Next:** `L04-S04`။
+  - `L04-S03`: `.github/workflows/ci.yml` တွင် `Build (load: true)` → `aquasecurity/trivy-action` (`CRITICAL,HIGH`, `exit-code: 1`, `ignore-unfixed: true`) → `Push to ghcr.io` DevSecOps gate ထည့်ပြီး commit (`e672ddf`) push ကာ Actions workflow green ဖြစ်ကြောင်း အတည်ပြုပြီးစီး။
+  - `L04-S04`: GitHub Environments (`staging` auto vs `production` Required Reviewer) ဖန်တီးပြီး `.github/workflows/ci.yml` တွင် `deploy-staging` နှင့် `deploy-production` jobs ထည့်ကာ (`96f5df6`) manual reviewer approval gate စမ်းသပ်အတည်ပြုပြီး **Phase 4 / Lab 04 (Weeks 5–6)** 100% ပြီးမြောက်။
+  - `L05-S01`: `labs/05-deployment-and-monitoring/compose.prod.yaml` နှင့် `Caddyfile` (`caddy:2-alpine`, ports `80/443`, `caddy_data` volume, `restart: unless-stopped`, `ASPNETCORE_ENVIRONMENT=Production`) ဖန်တီး run ပြီး `http://localhost/health` (`308 Permanent Redirect` → `https://localhost/health`) နှင့် `https://localhost/health` (`HTTP 200`, `Via: 1.1 Caddy`, `Healthy`) အတည်ပြုပြီးစီး။
+  - `L05-S02`: `TaskApi/Program.cs` တွင် `AddJsonConsole` (UTC timestamp + scopes) ထည့်ပြီး rebuild ကာ `docker compose -f compose.prod.yaml logs` မှ structured JSON entries (`Timestamp`, `LogLevel`, `TraceId`, `SpanId`, `RequestPath`) ထွက်ရှိကြောင်း အတည်ပြုပြီးစီး။
+  - `L05-S03`: `TaskApi` တွင် `prometheus-net.AspNetCore` (`8.2.1`, `UseHttpMetrics` + `MapMetrics`) နှင့် `labs/05-deployment-and-monitoring/` (`prometheus.yml`, `grafana/provisioning/datasources/prometheus.yml`, `compose.monitoring.yaml`) ထည့်ကာ `https://localhost/metrics`, Prometheus `taskapi` target (`UP`), နှင့် Grafana (`localhost:3000`, `v13.0.2`) request/latency/memory graphs အတည်ပြုပြီး **Phase 5 / Lab 05 (Core 8-Week Roadmap)** 100% ပြီးမြောက်။
+  - `L06-S01`: Docker Desktop Kubernetes (`v1.36.1`) enable လုပ်ပြီး `kubectl cluster-info` (`https://127.0.0.1:6443`) နှင့် `kubectl get nodes` (`docker-desktop Ready`) အတည်ပြုပြီးစီး။
+  - `L06-S02`: `labs/06-kubernetes-basics-bonus/k8s/` (`configmap.yaml`, `deployment.yaml` 3 replicas + `/health` probes, `service.yaml` `LoadBalancer`) apply လုပ်ပြီး `taskapi` Pod ၃ ခု (`1/1 Running`) နှင့် `http://localhost:8080/health` (`HTTP 200 Healthy`) အတည်ပြုပြီးစီး။
+  - `L06-S03`: Kubernetes Self-Healing (`delete pod taskapi-5cb758f6cc-djkkq` → auto-recreated `5pvcl`), Zero-downtime Rolling Update (`taskapi:v1` → `taskapi:chiseled`, `/health` `Healthy`), နှင့် `kubectl rollout undo` (rollback → `taskapi:v1`) အတည်ပြုပြီးစီး။
+  - `L06-S04`: Helm & Argo CD (GitOps Pull Workflow) team architecture နားလည်ပြီး portfolio `README.md` ပြုစုကာ Lab 01–06 အားလုံး GitHub သို့ final push တင်ပြီး **28 / 28 Steps (100%) ပြီးမြောက်!**

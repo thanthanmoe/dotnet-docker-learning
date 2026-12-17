@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Prometheus;
 using TaskApi.Data;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -6,9 +7,17 @@ builder.Services.AddHealthChecks();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
 // Add services to the container.
-
+builder.Logging.ClearProviders();
+builder.Logging.AddJsonConsole(options =>
+{
+    options.IncludeScopes = true;
+    options.TimestampFormat = "yyyy-MM-ddTHH:mm:ss.fffZ";
+    options.UseUtcTimestamp = true;
+});
 var app = builder.Build();
 // Configure the HTTP request pipeline.
+app.UseHttpMetrics();
+app.MapMetrics();
 app.MapHealthChecks("/health");
 app.MapGet("/config-check", (IConfiguration config, IHostEnvironment env) => new
 {

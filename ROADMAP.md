@@ -77,23 +77,23 @@ Gemini chat ထဲတွင် ဆွေးနွေးခဲ့သော ၆ �
 - [x] `TaskApi.Tests` (`dotnet new xunit -f net10.0`) Unit Test project ထည့်သွင်းခြင်း
 - [x] `.github/workflows/ci.yml` ဖြင့် `dotnet restore`, `build`, `test` pipeline တည်ဆောက်ခြင်း
 - [x] Docker Buildx caching + Vulnerability scan + `ghcr.io` (GitHub Container Registry) သို့ versioned tag ဖြင့် push ခြင်း
-- [ ] GitHub Environments (`staging` auto-deploy vs `production` manual approval) နှင့် Secrets စီမံခြင်း
+- [x] GitHub Environments (`staging` auto-deploy vs `production` manual approval) နှင့် Secrets စီမံခြင်း
 
 ### Phase 5 (Weeks 7–8): Practical Cloud Deployment, HTTPS & Observability
 - **Goal:** Containerized `.NET` App ကို အပြင် Server / Cloud ပေါ်တွင် HTTPS ဖြင့် အမှန်တကယ် Deploy တင်ပြီး Logs နှင့် Metrics များ စောင့်ကြည့်နိုင်ရန်။
 - **Lab Guide:** [labs/05-deployment-and-monitoring/README.md](labs/05-deployment-and-monitoring/README.md)
-- [ ] **Path A (VPS / Cloud VM):** Linux VM ပေါ်တွင် Docker Compose + Caddy/Nginx Automatic HTTPS ဖြင့် Deploy လုပ်ခြင်း
-- [ ] **Path B (Managed PaaS):** Azure Container Apps (သို့) AWS App Runner ဖြင့် Serverless Container Deploy လုပ်ပုံ လေ့လာခြင်း
-- [ ] 12-Factor ASP.NET Core Structured Console JSON Logging ပြင်ဆင်ခြင်း
-- [ ] Prometheus + Grafana dashboard ဖြင့် `.NET` HTTP request latency နှင့် memory metrics ကြည့်ရှုခြင်း
+- [x] **Path A (VPS / Cloud VM):** Linux VM ပေါ်တွင် Docker Compose + Caddy/Nginx Automatic HTTPS ဖြင့် Deploy လုပ်ခြင်း
+- [x] **Path B (Managed PaaS):** Azure Container Apps (သို့) AWS App Runner ဖြင့် Serverless Container Deploy လုပ်ပုံ လေ့လာခြင်း
+- [x] 12-Factor ASP.NET Core Structured Console JSON Logging ပြင်ဆင်ခြင်း
+- [x] Prometheus + Grafana dashboard ဖြင့် `.NET` HTTP request latency နှင့် memory metrics ကြည့်ရှုခြင်း
 
 ### Phase 6 — Bonus (Weeks 9–10): Kubernetes & GitOps Essentials for `.NET` Developers
 - **Goal:** Enterprise အဖွဲ့များတွင် Kubernetes နှင့် Argo CD ကို ဘယ်လိုသုံးသလဲဆိုတာ ကိုယ်တိုင် `.NET` API တင်ကြည့်ပြီး လက်တွေ့နားလည်ရန်။
 - **Lab Guide:** [labs/06-kubernetes-basics-bonus/README.md](labs/06-kubernetes-basics-bonus/README.md)
-- [ ] Docker Desktop Kubernetes (သို့) `kind` ဖွင့်ပြီး `kubectl cluster-info` စစ်ဆေးခြင်း
-- [ ] `TaskApi` အတွက် `Deployment` (3 replicas + Liveness/Readiness probes), `Service`, `ConfigMap`, `Secret` YAML ရေးသားခြင်း
-- [ ] Pod တစ်ခုဖျက်ကြည့်ပြီး Self-healing စမ်းသပ်ခြင်း + Zero-downtime Rolling Update လုပ်ခြင်း
-- [ ] `Helm` Chart နှင့် `Argo CD` (GitOps Pull-based sync) တို့၏ Team workflow အခန်းကဏ္ဍ နားလည်ခြင်း
+- [x] Docker Desktop Kubernetes (သို့) `kind` ဖွင့်ပြီး `kubectl cluster-info` စစ်ဆေးခြင်း
+- [x] `TaskApi` အတွက် `Deployment` (3 replicas + Liveness/Readiness probes), `Service`, `ConfigMap`, `Secret` YAML ရေးသားခြင်း
+- [x] Pod တစ်ခုဖျက်ကြည့်ပြီး Self-healing စမ်းသပ်ခြင်း + Zero-downtime Rolling Update လုပ်ခြင်း
+- [x] `Helm` Chart နှင့် `Argo CD` (GitOps Pull-based sync) တို့၏ Team workflow အခန်းကဏ္ဍ နားလည်ခြင်း
 
 ---
 

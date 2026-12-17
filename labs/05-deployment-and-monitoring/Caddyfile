@@ -1,0 +1,6 @@
+# Local HTTPS test: Caddy auto-provisions an internal TLS cert for localhost.
+# On a real Linux VPS, replace `localhost` with your domain (e.g. `api.yourdomain.com`)
+# and Caddy will automatically obtain & renew a Let's Encrypt HTTPS certificate!
+localhost {
+    reverse_proxy api:8080
+}

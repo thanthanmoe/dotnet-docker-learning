@@ -1,0 +1,35 @@
+services:
+  api:
+    image: ghcr.io/thanthanmoe/dotnet-docker-learning/taskapi:latest
+    build:
+      context: ../02-dotnet-dockerfile
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__Default: ${PROD_DB_CONNECTION:-Server=localhost,1433;Database=TaskDb;TrustServerCertificate=True;}
+    networks:
+      - web
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+    networks:
+      - web
+
+volumes:
+  caddy_data:
+  caddy_config:
+
+networks:
+  web:
+    driver: bridge

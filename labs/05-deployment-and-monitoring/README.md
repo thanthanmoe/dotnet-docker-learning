@@ -90,6 +90,6 @@ builder.Logging.AddJsonConsole(options =>
 ---
 
 ## Weeks 7–8 Completion Checklist
-- [ ] `compose.prod.yaml` + `Caddyfile` ဖြင့် Production-ready reverse proxy setup ပုံစံ နားလည်ပြီ
-- [ ] `.NET` API တွင် `AddJsonConsole()` 12-factor logging ပြောင်းလဲပြီး `docker logs` စစ်ပြီးပြီ
-- [ ] Local Docker Compose ဖြင့် Prometheus `/metrics` scrape + Grafana dashboard ချိတ်ဆက်ကြည့်ပြီးပြီ
+- [x] `compose.prod.yaml` + `Caddyfile` ဖြင့် Production-ready reverse proxy setup ပုံစံ နားလည်ပြီ
+- [x] `.NET` API တွင် `AddJsonConsole()` 12-factor logging ပြောင်းလဲပြီး `docker logs` စစ်ပြီးပြီ
+- [x] Local Docker Compose ဖြင့် Prometheus `/metrics` scrape + Grafana dashboard ချိတ်ဆက်ကြည့်ပြီးပြီ
